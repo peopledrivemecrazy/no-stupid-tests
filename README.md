@@ -45,3 +45,7 @@ cp -R no-stupid-tests/skills/no-stupid-tests ~/.claude/skills/
 The agent picks the skill up on its own when it writes, changes or reviews tests, or fixes a flaky
 one. To clean up an existing suite, ask it to "clean up the tests in `<folder>`" or to "find the
 stupid tests".
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -7,5 +7,6 @@
     "url": "https://github.com/peopledrivemecrazy"
   },
   "repository": "https://github.com/peopledrivemecrazy/no-stupid-tests",
+  "license": "MIT",
   "keywords": ["testing", "tests", "flaky-tests", "skills"]
 }
