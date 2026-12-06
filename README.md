@@ -23,7 +23,15 @@ What it makes the agent do:
 
 ## Install
 
-### Claude Code
+### Any agent, with [skills.sh](https://skills.sh)
+
+```
+npx skills add peopledrivemecrazy/no-stupid-tests
+```
+
+Add `-g` to install it for every project instead of just the current one.
+
+### Claude Code plugin
 
 ```
 /plugin marketplace add peopledrivemecrazy/no-stupid-tests
