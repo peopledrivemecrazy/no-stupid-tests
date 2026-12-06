@@ -1,0 +1,11 @@
+{
+  "name": "no-stupid-tests",
+  "version": "0.1.0",
+  "description": "A skill that keeps agents from writing tests that are not needed, duplicated, weak or flaky, and cleans up the ones that already exist.",
+  "author": {
+    "name": "peopledrivemecrazy",
+    "url": "https://github.com/peopledrivemecrazy"
+  },
+  "repository": "https://github.com/peopledrivemecrazy/no-stupid-tests",
+  "keywords": ["testing", "tests", "flaky-tests", "skills"]
+}

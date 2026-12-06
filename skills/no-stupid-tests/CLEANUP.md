@@ -1,0 +1,26 @@
+# Cleaning up a test suite
+
+Goal: every test left in the suite earns its place under the rules in [SKILL.md](SKILL.md), and no
+real behaviour loses its coverage.
+
+## Steps
+
+1. **List the tests in scope.** The whole suite, or the files the user named. Count them.
+2. **Give every test a verdict:** keep, fix or delete, with one line naming the rule behind it.
+   - **Delete** a test that duplicates another (keep the stronger one), cannot go red (run the red
+     check when unsure), tests the language, a library, a fake or source text, covers code
+     nothing calls any more, or is flaky with its behaviour already covered elsewhere.
+   - **Fix** a test that covers a real behaviour but has a weak assertion, a fixed sleep, a guessed
+     timeout, shared state, or a real network call.
+   - **Keep** the rest.
+3. **Account for every deletion.** Name the test that still covers its behaviour, or say why it was
+   never a behaviour anyone depends on. A deletion with neither is a fix instead.
+4. **Apply in small batches.** Run the full suite after each batch. It stays green.
+5. **Run the red check on every fixed test.**
+
+## Done
+
+Every test in scope has a verdict, every deletion is accounted for, every fixed test passed the red
+check, and the suite is green. Report a table: test, verdict, rule, and where a deleted test's
+behaviour is still covered. End with the counts: kept, fixed, deleted, and the suite's run time
+before and after.

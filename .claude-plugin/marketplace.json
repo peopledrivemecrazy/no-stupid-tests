@@ -1,0 +1,17 @@
+{
+  "name": "no-stupid-tests",
+  "owner": {
+    "name": "peopledrivemecrazy",
+    "url": "https://github.com/peopledrivemecrazy"
+  },
+  "description": "The no-stupid-tests skill as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "no-stupid-tests",
+      "source": "./",
+      "description": "Keeps agents from writing tests that are not needed, duplicated, weak or flaky, and cleans up the ones that already exist.",
+      "category": "engineering",
+      "keywords": ["testing", "tests", "flaky-tests"]
+    }
+  ]
+}

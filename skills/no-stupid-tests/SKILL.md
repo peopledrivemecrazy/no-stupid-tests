@@ -1,0 +1,94 @@
+---
+name: no-stupid-tests
+description: Rules for tests that earn their place. Use when writing, changing or reviewing tests, fixing a flaky or failing test, or cleaning up a test suite.
+---
+
+# No stupid tests
+
+A test earns its place when it goes red on a real bug and stays green otherwise. Every rule here
+serves that. It holds for any language and any test framework.
+
+## Before you write a test
+
+1. **Name the behaviour.** One sentence: what a caller does and what they get back. If no user or
+   caller depends on it, the test is not needed. Stop here.
+2. **Search for an existing test of it.** Grep for the function, the route, the error message. If
+   one exists, extend it or leave it alone. Two tests of one behaviour is a duplicate.
+3. **Pick the cheapest level that proves it.** A plain function call beats starting a process, and
+   a process beats a browser.
+4. **Reuse a pass that already ran.** If the same tests already passed on the same code, in this
+   session or in CI on this commit, that result stands. Run again only after something changed.
+
+## Writing it
+
+**Real assertions.**
+- Call the code the way its callers do, through its public entry point.
+- Assert the result against a literal expected value. "Did not throw", "is truthy", "is defined",
+  "length above zero" and "the mock was called" are not assertions about behaviour.
+- Read every snapshot you commit. A snapshot too big to read is a test nobody checks.
+
+**Scope.**
+- Test your own code. The language, the framework and your libraries are tested by their authors.
+- Test behaviour, not private internals or call order, so a refactor that keeps behaviour keeps
+  the tests green.
+- Run the code. A test that reads source text and looks for a string tests nothing.
+- One behaviour per test, named after it: "rejects an expired token". Ticket numbers go in commits.
+
+**Fakes at the boundary only.** Fake what crosses out of your process: network, clock, disk,
+randomness, third-party services. The code under test runs for real. A test whose assertions only
+touch fakes is testing the fakes.
+
+**Deterministic by construction.**
+- Wait on the condition, not the clock. Await the promise or event, or poll for the state with a
+  deadline. A short poll interval inside a loop is fine. A fixed sleep to "let it settle" is a
+  guess about speed, and a guess fails on a slow machine.
+- Time logic runs on a fake clock with a fixed date.
+- Take every timeout from the product. If the code allows 20 seconds, the test imports that same
+  constant and adds margin. A guessed number is either too tight (flaky) or hides a hang.
+- Read child process output by whole line or whole message, never the first chunk.
+- Fix random seeds. Set timezone and locale. Ask the OS for a free port (port 0). Use a fresh temp
+  directory per test.
+
+**Isolated.** Each test builds its own state and cleans it up. It passes alone, in any order, and in
+parallel with the rest.
+
+**Green the honest way.** Make a failing test pass by fixing the code, or by fixing the test only
+when the test itself is wrong. These are hard guardrails, because each one hides a real failure:
+never loosen an assertion, add skip or only, add a retry, raise a timeout before you know why it
+is slow, accept a snapshot diff unread, or change the expected value to match buggy output.
+
+**Every bug fix gets one test** that is red before the fix and green after.
+
+**Coverage is a side effect.** A test written only to raise a percentage is noise.
+
+## The red check
+
+Every new or changed test must go **red** when the code breaks. Break the code under test on
+purpose (return a wrong value, delete the line that does the work), run the test, and watch it
+fail with a message that names the problem. Then restore the code and watch it pass. A test that
+stays green on broken code is stupid: strengthen the assertion or delete the test.
+
+## A flaky test
+
+A flake is a bug in the test or the code, found by chance. Fix the cause.
+
+1. **Reproduce it.** Run the test many times in a loop, alone and with the full suite, and under CPU
+   load (for example one busy process per core). Record how often it fails.
+2. **Find why.** The usual causes: a fixed sleep, a timeout tighter than the product's, shared state
+   between tests, order dependence, a partial read, a real network call, the current date, an
+   unseeded random value, a fixed port. Compare durations across recent CI runs before blaming
+   the machine.
+3. **Fix the cause** with the rules above.
+4. **Prove it.** The same loop that reproduced it now passes every run.
+
+Rerunning CI, adding a retry or quarantining the test are not fixes. If the test cannot be made
+deterministic and covers nothing another test does not, delete it under the cleanup rules.
+
+## Done
+
+Every new or changed test passed the red check, and the full suite is green. Report, per test, the
+behaviour it covers and what the red check showed.
+
+## Cleaning up a suite
+
+When asked to clean up, audit or prune tests, read [CLEANUP.md](CLEANUP.md) and follow it.

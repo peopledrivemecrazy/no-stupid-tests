@@ -1,0 +1,47 @@
+# no-stupid-tests
+
+An agent skill that stops coding agents from writing tests that are not needed, duplicated, weak or
+flaky, and cleans up the ones that already exist. It works with any language and any test framework.
+
+What it makes the agent do:
+
+- name the behaviour first, and skip the test if nothing depends on it
+- search for an existing test before writing a new one
+- reuse a test run that already passed on the same code
+- assert real results against exact values, through the code's public entry point
+- fake only the outside world: network, clock, disk, randomness, third parties
+- wait on conditions instead of sleeping, and take timeouts from the product
+- keep every test isolated and deterministic
+- prove each test goes red when the code breaks
+- fix flaky tests at the cause, never by retrying or rerunning
+- clean up a suite: keep, fix or delete each test, with a reason, without losing coverage
+
+## Install
+
+### Claude Code
+
+```
+/plugin marketplace add peopledrivemecrazy/no-stupid-tests
+/plugin install no-stupid-tests@no-stupid-tests
+```
+
+### Any agent that reads skill folders
+
+Copy `skills/no-stupid-tests` into your agent's skill folder:
+
+| Agent | Personal | Per project |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
+| Codex, OpenCode and others | `~/.agents/skills/` | `.agents/skills/` |
+
+```
+git clone https://github.com/peopledrivemecrazy/no-stupid-tests
+cp -R no-stupid-tests/skills/no-stupid-tests ~/.claude/skills/
+```
+
+## Use
+
+The agent picks the skill up on its own when it writes, changes or reviews tests, or fixes a flaky
+one. To clean up an existing suite, ask it to "clean up the tests in `<folder>`" or to "find the
+stupid tests".
