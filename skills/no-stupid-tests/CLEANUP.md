@@ -10,14 +10,18 @@ real behaviour loses its coverage.
    - **Delete** a test that duplicates another (keep the stronger one), cannot go red (run the red
      check when unsure), tests the language, a library, a fake or source text, covers code
      nothing calls any more, or is flaky with its behaviour already covered elsewhere.
-   - **Fix** a test that covers a real behaviour but has a vague name, a weak assertion, a fixed
-     sleep, a guessed timeout, shared state, or a real network call. A vague name gets renamed to
-     the situation and outcome the test actually asserts.
+   - **Fix** a test that covers a real behaviour but has a vague name, a weak assertion, an
+     assertion that may never run, logic that decides what gets checked, a large shared fixture,
+     a fixed sleep, a guessed timeout, shared state, or a real network call. A vague name gets
+     renamed to the situation and outcome the test actually asserts.
+   - **Skipped and commented-out tests** are dead. Fix one so it runs and passes, or delete it.
+     A skip with a reason and a linked issue may stay, and the report lists it.
    - **Keep** the rest.
 3. **Account for every deletion.** Name the test that still covers its behaviour, or say why it was
    never a behaviour anyone depends on. A deletion with neither is a fix instead.
 4. **Apply in small batches.** Run the full suite after each batch. It stays green.
-5. **Run the red check on every fixed test.**
+5. **Run the red check on every fixed test.** On a large suite, a mutation testing tool (see the
+   red check in [SKILL.md](SKILL.md)) finds the tests that catch nothing.
 
 ## Done
 

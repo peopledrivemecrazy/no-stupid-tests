@@ -26,6 +26,22 @@ serves that. It holds for any language and any test framework.
 - Assert the result against a literal expected value. "Did not throw", "is truthy", "is defined",
   "length above zero" and "the mock was called" are not assertions about behaviour.
 - Read every snapshot you commit. A snapshot too big to read is a test nobody checks.
+- Every assertion runs. Await every async call and every expected rejection. An assertion inside a
+  callback counts only if the test also proves the callback fired. Expect an error with the
+  framework's own "throws" or "rejects" check, never a try/catch that passes when nothing is
+  thrown.
+
+**Straight-line tests.** A test reads top to bottom: set up, act, check. Loops and ifs that decide
+what gets checked can skip the check without anyone noticing. For many cases, use the framework's
+table of cases, one named case per row.
+
+**Small, explicit test data.** Build the data inside the test, with only the fields the behaviour
+depends on, so a reader sees why the expected value is what it is. A small builder with defaults
+is fine. A large shared fixture hides which value matters and couples every test that uses it.
+
+**Failure paths count.** For each behaviour, test what goes wrong as well as what goes right: bad
+input, the edge values (empty, zero, one, the limit, one past the limit), and the exact error a
+caller gets back.
 
 **Scope.**
 - Test your own code. The language, the framework and your libraries are tested by their authors.
@@ -76,6 +92,10 @@ Every new or changed test must go **red** when the code breaks. Break the code u
 purpose (return a wrong value, delete the line that does the work), run the test, and watch it
 fail with a message that names the problem. Then restore the code and watch it pass. A test that
 stays green on broken code is stupid: strengthen the assertion or delete the test.
+
+To run the red check across a whole suite, use a mutation testing tool. It breaks the code in many
+small ways and reports which breaks no test caught: Stryker (JavaScript, TypeScript, C#), mutmut
+(Python), PIT (Java), cargo-mutants (Rust), go-mutesting (Go).
 
 ## A flaky test
 
