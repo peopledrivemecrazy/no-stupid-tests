@@ -5,11 +5,18 @@ real behaviour loses its coverage.
 
 ## Steps
 
-1. **List the tests in scope.** The whole suite, or the files the user named. Count them.
+1. **List the tests in scope and time them.** The whole suite, or the files the user named. Count
+   them, and record each test's duration with the runner's own report (for example
+   `pytest --durations=0`, `vitest --reporter=verbose`, `jest --verbose`, `go test -v`). Note the
+   total run time.
 2. **Give every test a verdict:** keep, fix or delete, with one line naming the rule behind it.
    - **Delete** a test that duplicates another (keep the stronger one), cannot go red (run the red
      check when unsure), tests the language, a library, a fake or source text, covers code
-     nothing calls any more, or is flaky with its behaviour already covered elsewhere.
+     nothing calls any more, is flaky with its behaviour already covered elsewhere, or wastes
+     time: a slow test whose behaviour a faster test already proves.
+   - **Start with the slowest tests.** For each, name what it proves that no faster test does.
+     If nothing, delete it. If something, make it cheaper: fewer cases, shared setup, a lower
+     level.
    - **Fix** a test that covers a real behaviour but has a vague name, a weak assertion, an
      assertion that may never run, logic that decides what gets checked, a large shared fixture,
      a fixed sleep, a guessed timeout, shared state, or a real network call. A vague name gets

@@ -18,6 +18,7 @@ What it makes the agent do:
 - keep every test isolated and deterministic
 - prove each test goes red when the code breaks
 - fix flaky tests at the cause, never by retrying or rerunning
+- delete tests that waste run time proving what a faster test already proves
 - clean up a suite: keep, fix or delete each test, with a reason, without losing coverage, and
   revive or delete skipped and commented-out tests
 

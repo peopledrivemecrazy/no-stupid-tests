@@ -82,6 +82,15 @@ when the test itself is wrong. These are hard guardrails, because each one hides
 never loosen an assertion, add skip or only, add a retry, raise a timeout before you know why it
 is slow, accept a snapshot diff unread, or change the expected value to match buggy output.
 
+**Worth its run time.** A test's cost is the seconds it adds to every run, forever. Spend them
+only where they buy confidence a cheaper test cannot:
+- Prove a rule with its edge values, not by brute force. Thousands of near-identical cases prove
+  no more than a few chosen ones. A property-based test with a fixed seed and a modest run count
+  is the cheap way to search widely.
+- Pay for expensive setup (a database, a server, a browser, a big file) once per file or suite,
+  not once per test, and only when the behaviour needs it.
+- When a slow test proves only what a fast test already proves, delete the slow one.
+
 **Every bug fix gets one test** that is red before the fix and green after.
 
 **Coverage is a side effect.** A test written only to raise a percentage is noise.
