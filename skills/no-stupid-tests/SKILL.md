@@ -32,7 +32,16 @@ serves that. It holds for any language and any test framework.
 - Test behaviour, not private internals or call order, so a refactor that keeps behaviour keeps
   the tests green.
 - Run the code. A test that reads source text and looks for a string tests nothing.
-- One behaviour per test, named after it: "rejects an expired token". Ticket numbers go in commits.
+- One behaviour per test.
+
+**Names say what the test proves.** A name states the situation and the expected outcome, so the
+failure line alone tells a reader what broke: "rejects a token that expired an hour ago",
+"returns an empty list when the user has no orders", "retries once after a 503 and returns the
+second response". The surrounding group names the thing under test ("login", "order history").
+Read the full name aloud: it should be a true sentence about the code. A vague name ("works",
+"handles errors", "edge case", "happy path", "test 2", a bare function name, a ticket number)
+means the behaviour was never pinned down. Go back to naming the behaviour, then name the test
+after it.
 
 **Fakes at the boundary only.** Fake what crosses out of your process: network, clock, disk,
 randomness, third-party services. The code under test runs for real. A test whose assertions only

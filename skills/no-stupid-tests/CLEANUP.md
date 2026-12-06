@@ -10,8 +10,9 @@ real behaviour loses its coverage.
    - **Delete** a test that duplicates another (keep the stronger one), cannot go red (run the red
      check when unsure), tests the language, a library, a fake or source text, covers code
      nothing calls any more, or is flaky with its behaviour already covered elsewhere.
-   - **Fix** a test that covers a real behaviour but has a weak assertion, a fixed sleep, a guessed
-     timeout, shared state, or a real network call.
+   - **Fix** a test that covers a real behaviour but has a vague name, a weak assertion, a fixed
+     sleep, a guessed timeout, shared state, or a real network call. A vague name gets renamed to
+     the situation and outcome the test actually asserts.
    - **Keep** the rest.
 3. **Account for every deletion.** Name the test that still covers its behaviour, or say why it was
    never a behaviour anyone depends on. A deletion with neither is a fix instead.

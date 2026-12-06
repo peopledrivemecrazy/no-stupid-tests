@@ -8,6 +8,7 @@ What it makes the agent do:
 - name the behaviour first, and skip the test if nothing depends on it
 - search for an existing test before writing a new one
 - reuse a test run that already passed on the same code
+- name each test after the situation and the outcome it proves, never "works" or a ticket number
 - assert real results against exact values, through the code's public entry point
 - fake only the outside world: network, clock, disk, randomness, third parties
 - wait on conditions instead of sleeping, and take timeouts from the product
