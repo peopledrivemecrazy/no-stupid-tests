@@ -9,6 +9,8 @@ real behaviour loses its coverage.
    them, and record each test's duration with the runner's own report (for example
    `pytest --durations=0`, `vitest --reporter=verbose`, `jest --verbose`, `go test -v`). Note the
    total run time.
+   Then run the suite twice in random order with two different seeds. Every test that fails only
+   when shuffled has an isolation bug: it gets a fix verdict.
 2. **Give every test a verdict:** keep, fix or delete, with one line naming the rule behind it.
    - **Delete** a test that duplicates another (keep the stronger one), cannot go red (run the red
      check when unsure), tests the language, a library, a fake or source text, covers code
@@ -26,7 +28,9 @@ real behaviour loses its coverage.
    - **Keep** the rest.
 3. **Account for every deletion.** Name the test that still covers its behaviour, or say why it was
    never a behaviour anyone depends on. A deletion with neither is a fix instead.
-4. **Apply in small batches.** Run the full suite after each batch. It stays green.
+4. **Apply in small batches.** Run the full suite after each batch. It stays green. Deleting a
+   test can break its neighbours: another test in the file may have leaned on its setup, its
+   imports or the state it left. Run what is left of each file on its own after a deletion.
 5. **Run the red check on every fixed test.** On a large suite, a mutation testing tool (see the
    red check in [SKILL.md](SKILL.md)) finds the tests that catch nothing.
 

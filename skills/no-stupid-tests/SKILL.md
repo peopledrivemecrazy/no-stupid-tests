@@ -70,12 +70,19 @@ touch fakes is testing the fakes.
 - Time logic runs on a fake clock with a fixed date.
 - Take every timeout from the product. If the code allows 20 seconds, the test imports that same
   constant and adds margin. A guessed number is either too tight (flaky) or hides a hang.
+- A test's own time limit covers every wait the test makes. Start its deadline when the test
+  starts, and end it before the limit, so a slow step fails with its own message instead of a bare
+  timeout. If the waits add up to too much, make the test cheaper (fewer steps, independent setup
+  run in parallel) rather than raising the limit.
 - Read child process output by whole line or whole message, never the first chunk.
 - Fix random seeds. Set timezone and locale. Ask the OS for a free port (port 0). Use a fresh temp
   directory per test.
 
 **Isolated.** Each test builds its own state and cleans it up. It passes alone, in any order, and in
-parallel with the rest.
+parallel with the rest. Reading cannot prove this, so run it: the suite in random order with a
+fixed seed (for example `vitest --sequence.shuffle`, `jest --randomize`, `pytest -p randomly`,
+`go test -shuffle=on`), and each changed test on its own. A test that passes only in file order
+depends on state another test left behind.
 
 **Green the honest way.** Make a failing test pass by fixing the code, or by fixing the test only
 when the test itself is wrong. These are hard guardrails, because each one hides a real failure:
