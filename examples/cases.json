@@ -20,10 +20,7 @@
   "logic-in-test": {
     "reference": "javascript.md",
     "expected": {
-      "discount.test.js": ["conditional-assertion", "coupled-expected-value", "missing-boundary"]
-    },
-    "optional": {
-      "discount.test.js": ["vague-name"]
+      "discount.test.js": ["conditional-assertion", "coupled-expected-value", "missing-boundary", "vague-name"]
     }
   },
   "pytest-control": {
@@ -73,6 +70,10 @@
     }
   },
   "write-limit-regression": {
+    "reference": "python-pytest.md",
+    "authoring": true
+  },
+  "write-quote-regression": {
     "reference": "python-pytest.md",
     "authoring": true
   }
