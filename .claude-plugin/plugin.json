@@ -1,6 +1,6 @@
 {
   "name": "no-stupid-tests",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A skill for verifying regressions, diagnosing flaky tests, and auditing coverage with evidence.",
   "author": {
     "name": "peopledrivemecrazy",

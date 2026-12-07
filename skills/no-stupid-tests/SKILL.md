@@ -1,6 +1,6 @@
 ---
 name: no-stupid-tests
-description: Design and review tests for regressions, missing assertions, flakiness, or redundant coverage. Use when writing or changing tests, diagnosing a flaky test, or auditing tests for cleanup.
+description: Check whether a regression test detects the intended defect, diagnose flaky tests, or audit duplicate coverage. Prefer the repository's specialized test skill for routine test authoring.
 ---
 
 # No stupid tests
@@ -15,7 +15,7 @@ description: Design and review tests for regressions, missing assertions, flakin
 ## Verify within repository policy
 
 - Follow the repository's test entry point, allowed scope, and resource limits. Start with the affected example or files if permitted. Expand to related examples when allowed and needed to answer a specific question. Run the full suite or stress the environment only when the task and repository policy permit it.
-- For a new regression test, capture the intended assertion failing against the defect and passing after the fix. When the defect is already fixed, use a small, reversible mutation in a disposable environment if feasible. A load error or unrelated failure provides no evidence about the assertion. Report any check you could not perform.
+- For a new regression test, run the allowed focused command with the defect present, confirm the intended assertion failed, then rerun it on the fix. If the fix is already in the working tree, use the pre-fix revision with the new test applied or reproduce the defect in an isolated copy. If the first approach fails, try the other permitted approach. If both are unavailable, report the specific blocker and mark the red check unverified. A load error, unrelated failure, or empty test selection provides no evidence about the assertion.
 - Report what ran, including the command or CI job, target, and result. Include the seed and worker settings when relevant. Label earlier results as reused and link or identify the actual run. Reuse requires matching relevant code, test selection, and configuration. Check local changes before relying on a CI result from the same commit. If you lack matching evidence, run the permitted tests or report the verification gap.
 - For a flake, preserve the failing seed, test selection, worker count, and relevant environment. Reproduce within those limits, narrow the trigger, and rerun the reproducer after the fix. Report attempts and failures. Treat retries, quarantine, and timeouts as separate mitigations with their own rationale.
 

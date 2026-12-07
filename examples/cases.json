@@ -12,12 +12,18 @@
     "reference": "javascript.md",
     "expected": {
       "slug.test.js": ["disabled-test"]
+    },
+    "optional": {
+      "slug.test.js": ["missing-boundary"]
     }
   },
   "logic-in-test": {
     "reference": "javascript.md",
     "expected": {
-      "discount.test.js": ["conditional-assertion", "coupled-expected-value", "missing-boundary", "vague-name"]
+      "discount.test.js": ["conditional-assertion", "coupled-expected-value", "missing-boundary"]
+    },
+    "optional": {
+      "discount.test.js": ["vague-name"]
     }
   },
   "pytest-control": {
@@ -41,6 +47,10 @@
     "reference": "javascript.md",
     "expected": {
       "total.test.js": ["hidden-test-inputs", "missing-error-case"]
+    },
+    "optional": {
+      "total.test.js": ["shared-mutable-state"],
+      "fixtures.js": ["shared-mutable-state"]
     }
   },
   "sleep-and-truthy": {
@@ -61,5 +71,9 @@
     "expected": {
       "leap.test.js": ["redundant-coverage"]
     }
+  },
+  "write-limit-regression": {
+    "reference": "python-pytest.md",
+    "authoring": true
   }
 }

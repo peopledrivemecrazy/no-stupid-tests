@@ -23,6 +23,7 @@ Replace `REVIEWED_COMMIT_SHA` with the full SHA you reviewed. Commit the copied 
 source SHA in the commit message, and review updates as ordinary project diffs. For a project using
 Claude Code's native skill directory, use `.claude/skills/`.
 The repository also includes Claude Code plugin metadata for loading a reviewed local checkout.
+The plugin version identifies a release. Use the reviewed commit SHA to pin the installed contents.
 
 ## Use
 
@@ -32,16 +33,20 @@ deletions when the evidence supports them.
 
 ## Evaluate changes
 
-The read-only review eval needs Python 3 and an authenticated Claude Code CLI. It sends the bundled
-fixture text and relevant skill guidance to Claude with tools disabled. It scores the returned file
-and finding type against [cases.json](examples/cases.json), which stays outside the prompt. The
-fixtures include intentional mistakes and clean controls. The harness reviews their source and
-test plans without running the fixture test suites or testing skill discovery.
+The eval needs Python 3 and an authenticated Claude Code CLI. Both variants review the same bundled
+fixture without seeing the problem categories or per-fixture answers. A separate model call maps
+the review to categories for scoring against [cases.json](examples/cases.json). The mapping can
+vary with the model, so the score measures findings in the rubric.
+
+The test-design fixture asks for named inputs and expected outcomes. The harness runs those cases
+against bundled broken and fixed implementations. Passing requires an assertion failure on the
+broken code and a clean run on the fix. Claude runs with tools disabled and supplies data to the
+harness. This measures test design and does not exercise agent tool use or skill discovery.
 
 ```sh
 examples/run.sh
 examples/run.sh ruby-request-control
-examples/run.sh --compare --model MODEL_ID
+examples/run.sh write-limit-regression --compare --repeat 2 --model MODEL_ID
 ```
 
 A missing required finding or an unlisted finding fails the skill run. The answer key can allow
