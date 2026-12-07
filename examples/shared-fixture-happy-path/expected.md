@@ -1,2 +1,0 @@
-- The shared fixture hides which fields matter. Only items count, so build just items in the test.
-- Only the success path is tested. Add the empty order error and a zero quantity item.

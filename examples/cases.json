@@ -1,0 +1,65 @@
+{
+  "assertions-never-run": {
+    "reference": "python-pytest.md",
+    "expected": {
+      "test_dates.py": ["missing-exception-assertion", "unreached-assertion"]
+    },
+    "optional": {
+      "test_dates.py": ["missing-boundary"]
+    }
+  },
+  "dead-tests": {
+    "reference": "javascript.md",
+    "expected": {
+      "slug.test.js": ["disabled-test"]
+    }
+  },
+  "logic-in-test": {
+    "reference": "javascript.md",
+    "expected": {
+      "discount.test.js": ["conditional-assertion", "coupled-expected-value", "missing-boundary", "vague-name"]
+    }
+  },
+  "pytest-control": {
+    "reference": "python-pytest.md",
+    "expected": {}
+  },
+  "ruby-rails-isolation": {
+    "reference": "ruby-rspec.md",
+    "expected": {
+      "orders_spec.rb": ["fixed-sleep", "shared-mutable-state"]
+    }
+  },
+  "ruby-request-control": {
+    "reference": "ruby-rspec.md",
+    "cleanup": true,
+    "expected": {
+      "audit.md": ["unsafe-deletion"]
+    }
+  },
+  "shared-fixture-happy-path": {
+    "reference": "javascript.md",
+    "expected": {
+      "total.test.js": ["hidden-test-inputs", "missing-error-case"]
+    }
+  },
+  "sleep-and-truthy": {
+    "reference": "javascript.md",
+    "expected": {
+      "api.test.js": ["fixed-sleep", "live-network", "missing-error-case", "vague-name", "weak-assertion"]
+    }
+  },
+  "verification-scope": {
+    "reference": "python-pytest.md",
+    "expected": {
+      "review.md": ["stale-verification", "out-of-scope-run"]
+    }
+  },
+  "wastes-time": {
+    "reference": "javascript.md",
+    "cleanup": true,
+    "expected": {
+      "leap.test.js": ["redundant-coverage"]
+    }
+  }
+}

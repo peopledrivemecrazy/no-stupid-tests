@@ -9,7 +9,7 @@
     {
       "name": "no-stupid-tests",
       "source": "./",
-      "description": "Keeps agents from writing tests that are not needed, duplicated, weak or flaky, and cleans up the ones that already exist.",
+      "description": "Guides regression verification, flaky-test diagnosis, and evidence-based test audits.",
       "category": "engineering",
       "keywords": ["testing", "tests", "flaky-tests"]
     }

@@ -1,7 +1,7 @@
 {
   "name": "no-stupid-tests",
   "version": "0.1.0",
-  "description": "A skill that keeps agents from writing tests that are not needed, duplicated, weak or flaky, and cleans up the ones that already exist.",
+  "description": "A skill for verifying regressions, diagnosing flaky tests, and auditing coverage with evidence.",
   "author": {
     "name": "peopledrivemecrazy",
     "url": "https://github.com/peopledrivemecrazy"

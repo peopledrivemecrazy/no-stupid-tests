@@ -1,42 +1,8 @@
-# Cleaning up a test suite
+# Auditing and pruning tests
 
-Goal: every test left in the suite earns its place under the rules in [SKILL.md](SKILL.md), and no
-real behaviour loses its coverage.
+1. **Establish the scope.** Use the paths or behavior the user asked about. For an audit, return findings and proposed changes. Apply deletions when the user has asked to prune tests or implementation requires retiring coverage for intentionally removed behavior.
+2. **Identify the failure each test detects.** Include the boundary, setup, edge cases, and side effects. A request spec can catch missing route wiring even when a unit spec proves the same domain rule. A skip or commented-out test can document a regression or an unfinished contract. Check its history or linked issue before proposing removal.
+3. **Document why a deletion is safe.** Name the retained test and show that it detects the same failure at the relevant boundary, or cite evidence that the behavior was intentionally removed. Search results and similar test names alone are insufficient. Where feasible and permitted, run a targeted red check on the retained test. Keep coverage when the evidence is inconclusive.
+4. **Verify the permitted scope.** After a deletion, run surviving tests in the affected files if allowed. Look for shared setup or order dependencies. Use a seed for a suspected ordering issue and compare measured durations for a claimed speedup when relevant. Follow the repository's rules on commands, scope, and workers.
 
-## Steps
-
-1. **List the tests in scope and time them.** The whole suite, or the files the user named. Count
-   them, and record each test's duration with the runner's own report (for example
-   `pytest --durations=0`, `vitest --reporter=verbose`, `jest --verbose`, `go test -v`). Note the
-   total run time.
-   Then run the suite twice in random order with two different seeds. Every test that fails only
-   when shuffled has an isolation bug: it gets a fix verdict.
-2. **Give every test a verdict:** keep, fix or delete, with one line naming the rule behind it.
-   - **Delete** a test that duplicates another (keep the stronger one), cannot go red (run the red
-     check when unsure), tests the language, a library, a fake or source text, covers code
-     nothing calls any more, is flaky with its behaviour already covered elsewhere, or wastes
-     time: a slow test whose behaviour a faster test already proves.
-   - **Start with the slowest tests.** For each, name what it proves that no faster test does.
-     If nothing, delete it. If something, make it cheaper: fewer cases, shared setup, a lower
-     level.
-   - **Fix** a test that covers a real behaviour but has a vague name, a weak assertion, an
-     assertion that may never run, logic that decides what gets checked, a large shared fixture,
-     a fixed sleep, a guessed timeout, shared state, or a real network call. A vague name gets
-     renamed to the situation and outcome the test actually asserts.
-   - **Skipped and commented-out tests** are dead. Fix one so it runs and passes, or delete it.
-     A skip with a reason and a linked issue may stay, and the report lists it.
-   - **Keep** the rest.
-3. **Account for every deletion.** Name the test that still covers its behaviour, or say why it was
-   never a behaviour anyone depends on. A deletion with neither is a fix instead.
-4. **Apply in small batches.** Run the full suite after each batch. It stays green. Deleting a
-   test can break its neighbours: another test in the file may have leaned on its setup, its
-   imports or the state it left. Run what is left of each file on its own after a deletion.
-5. **Run the red check on every fixed test.** On a large suite, a mutation testing tool (see the
-   red check in [SKILL.md](SKILL.md)) finds the tests that catch nothing.
-
-## Done
-
-Every test in scope has a verdict, every deletion is accounted for, every fixed test passed the red
-check, and the suite is green. Report a table: test, verdict, rule, and where a deleted test's
-behaviour is still covered. End with the counts: kept, fixed, deleted, and the suite's run time
-before and after.
+Report what you kept, fixed, or propose to delete, along with the evidence and the checks actually run.

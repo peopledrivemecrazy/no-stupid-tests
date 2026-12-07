@@ -1,5 +1,0 @@
-- The name is vague and carries a ticket number. It should state the situation and the outcome.
-- The fixed 3 second sleep does nothing, because awaiting the promise already waits.
-- "Is truthy" passes for any user, even the wrong one. Assert the exact user.
-- It calls the real network. Fake fetch at the boundary.
-- The "not found" failure path has no test.

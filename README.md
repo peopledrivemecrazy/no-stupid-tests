@@ -1,77 +1,59 @@
 # no-stupid-tests
 
-An agent skill that stops coding agents from writing tests that are not needed, duplicated, weak or
-flaky, and cleans up the ones that already exist. It works with any language and any test framework.
+An agent skill for designing and reviewing tests, diagnosing flaky failures, and auditing redundant
+coverage. It asks agents to verify within the project's test policy and show the evidence behind
+claims of a pass or a safe deletion.
 
-What it makes the agent do:
+The main skill covers decisions that apply across frameworks. It links to focused guidance for
+Ruby and Rails with RSpec, JavaScript and TypeScript with Vitest or Jest, and Python with pytest.
 
-- name the behaviour first, and skip the test if nothing depends on it
-- search for an existing test before writing a new one
-- reuse a test run that already passed on the same code
-- name each test after the situation and the outcome it proves, never "works" or a ticket number
-- assert real results against exact values, through the code's public entry point
-- make sure every assertion actually runs: no missing await, no try/catch that passes on nothing
-- keep tests straight-line with small data built inside the test
-- test the failure paths and edge values, not only the success path
-- fake only the outside world: network, clock, disk, randomness, third parties
-- wait on conditions instead of sleeping, and take timeouts from the product
-- keep every test isolated and deterministic
-- prove each test goes red when the code breaks
-- fix flaky tests at the cause, never by retrying or rerunning
-- delete tests that waste run time proving what a faster test already proves
-- clean up a suite: keep, fix or delete each test, with a reason, without losing coverage, and
-  revive or delete skipped and commented-out tests
+## Install a reviewed revision
 
-## Install
+Review a full commit SHA in this repository, then copy the skill directory from that revision into
+the project where you want to use it. For example, from a project using `.agents/skills/`:
 
-### Any agent, with [skills.sh](https://skills.sh)
-
-```
-npx skills add peopledrivemecrazy/no-stupid-tests
+```sh
+git clone https://github.com/peopledrivemecrazy/no-stupid-tests.git ../no-stupid-tests
+git -C ../no-stupid-tests checkout --detach REVIEWED_COMMIT_SHA
+mkdir -p .agents/skills
+cp -R ../no-stupid-tests/skills/no-stupid-tests .agents/skills/
 ```
 
-Add `-g` to install it for every project instead of just the current one.
-
-### Claude Code plugin
-
-```
-/plugin marketplace add peopledrivemecrazy/no-stupid-tests
-/plugin install no-stupid-tests@no-stupid-tests
-```
-
-### Any agent that reads skill folders
-
-Copy `skills/no-stupid-tests` into your agent's skill folder:
-
-| Agent | Personal | Per project |
-| --- | --- | --- |
-| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
-| Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
-| Codex, OpenCode and others | `~/.agents/skills/` | `.agents/skills/` |
-
-```
-git clone https://github.com/peopledrivemecrazy/no-stupid-tests
-cp -R no-stupid-tests/skills/no-stupid-tests ~/.claude/skills/
-```
+Replace `REVIEWED_COMMIT_SHA` with the full SHA you reviewed. Commit the copied files, record the
+source SHA in the commit message, and review updates as ordinary project diffs. For a project using
+Claude Code's native skill directory, use `.claude/skills/`.
+The repository also includes Claude Code plugin metadata for loading a reviewed local checkout.
 
 ## Use
 
-The agent picks the skill up on its own when it writes, changes or reviews tests, or fixes a flaky
-one. To clean up an existing suite, ask it to "clean up the tests in `<folder>`" or to "find the
-stupid tests".
+Ask for the behavior you want verified, the flake you want diagnosed, or the files you want
+audited. An audit returns evidence and proposed changes. A request to prune tests can apply
+deletions when the evidence supports them.
 
-## Checking the skill still works
+## Evaluate changes
 
-`examples/` holds small bad tests, each next to the code it covers and an `expected.md` listing
-what the skill should catch. After changing the skill, run them and compare:
+The read-only review eval needs Python 3 and an authenticated Claude Code CLI. It sends the bundled
+fixture text and relevant skill guidance to Claude with tools disabled. It scores the returned file
+and finding type against [cases.json](examples/cases.json), which stays outside the prompt. The
+fixtures include intentional mistakes and clean controls. The harness reviews their source and
+test plans without running the fixture test suites or testing skill discovery.
 
+```sh
+examples/run.sh
+examples/run.sh ruby-request-control
+examples/run.sh --compare --model MODEL_ID
 ```
-examples/run.sh                     # every example
-examples/run.sh logic-in-test       # one example
-```
 
-It runs Claude Code with this folder loaded as a plugin and prints the expected findings above
-what the agent found.
+A missing required finding or an unlisted finding fails the skill run. The answer key can allow
+optional findings when a fixture supports multiple valid reviews. Unknown fixture names,
+invocation errors, and malformed responses also exit nonzero. The comparison runs the same task
+and fixture with and without the skill guidance and reports both scores. The skill score controls
+the exit status. Use the same model ID when comparing revisions and repeat runs to account for
+variation in model output.
+
+To add framework support, link a focused reference from the skill and include a fixture that
+exercises its failure mode. Keep fixtures self-contained in this repository and add the expected
+findings to `examples/cases.json`.
 
 ## License
 
